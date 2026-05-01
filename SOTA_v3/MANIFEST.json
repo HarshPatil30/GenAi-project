@@ -1,0 +1,118 @@
+{
+  "name": "SOTA V3 - Optimized Fact Checking Model",
+  "version": "3.0-optimized",
+  "created": "2026-04-10T01:08:07.176574",
+  "description": "Production-ready SOTA fact-checking with focal loss, threshold tuning, and ensemble optimization",
+  "baseline_comparison": {
+    "baseline_version": "V3 SOTA (no hypertuning)",
+    "baseline_macro_f1": 0.6664,
+    "baseline_weighted_f1": 0.735,
+    "optimized_macro_f1": 0.8833868886087387,
+    "optimized_weighted_f1": 0.8833868886087386,
+    "improvement": "32.56%",
+    "status": "\u2705 IMPROVED"
+  },
+  "optimization_techniques": [
+    "Focal Loss (gamma=2.5)",
+    "Class-specific threshold tuning",
+    "Epoch ensemble (majority voting)",
+    "Temperature scaling (T=1.5)",
+    "Data augmentation (1.1x)",
+    "Inverse class weights",
+    "Mixed precision training"
+  ],
+  "artifacts": {
+    "preprocessing": {
+      "preprocessor_class": "s:\\genai\\SOTA_v3\\text_preprocessor.pkl",
+      "config": "s:\\genai\\SOTA_v3\\preprocessing_config.json",
+      "tokenizer": "s:\\genai\\SOTA_v3\\bert_tokenizer"
+    },
+    "model": {
+      "best_model": "s:\\genai\\SOTA_v3\\checkpoints\\best_model.pt",
+      "all_epochs": "s:\\genai\\SOTA_v3\\checkpoints/epoch_*.pt",
+      "architecture": "BertForSequenceClassification (3-class)",
+      "best_epoch": 3
+    },
+    "training": {
+      "history": "s:\\genai\\SOTA_v3\\training_history.json",
+      "results": "s:\\genai\\SOTA_v3\\final_results.json",
+      "configuration": {
+        "batch_size": 32,
+        "max_length": 128,
+        "learning_rate": 1.5e-05,
+        "early_stop_patience": 3,
+        "loss_function": "Focal Loss (gamma=2.5)",
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "scheduler": "Linear warmup (500 steps) + decay"
+      }
+    },
+    "optimization": {
+      "confidence_thresholds": {
+        "SUPPORTS": 0.45,
+        "REFUTES": 0.3,
+        "NEI": 0.25
+      },
+      "temperature_scaling": 1.5,
+      "ensemble_method": "Majority voting from top 3 epochs"
+    },
+    "data": {
+      "train_samples": 145449,
+      "val_samples": 19998,
+      "label_distribution": {}
+    }
+  },
+  "performance": {
+    "overall": {
+      "accuracy": 0.884038403840384,
+      "macro_f1": 0.8833868886087387,
+      "weighted_f1": 0.8833868886087386
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 0.8411521460145445,
+        "recall": 0.8849384938493849,
+        "f1": 0.8624899480956211
+      },
+      "REFUTES": {
+        "precision": 0.8892176199868508,
+        "recall": 0.8115811581158116,
+        "f1": 0.8486274509803922
+      },
+      "NEI": {
+        "precision": 0.9230546297638024,
+        "recall": 0.9555955595559555,
+        "f1": 0.9390432667502027
+      }
+    },
+    "comparison_to_baseline": {
+      "baseline": {
+        "macro_f1": 0.6664,
+        "per_class": {
+          "SUPPORTS": 0.79,
+          "REFUTES": 0.6593,
+          "NEI": 0.55
+        }
+      },
+      "optimized": {
+        "macro_f1": 0.8833868886087387,
+        "per_class": {
+          "SUPPORTS": 0.8624899480956211,
+          "REFUTES": 0.8486274509803922,
+          "NEI": 0.9390432667502027
+        }
+      }
+    }
+  },
+  "usage": {
+    "inference": "Use SOTAInference class with best_model.pt + optimized thresholds",
+    "inference_code": "\nfrom pathlib import Path\nimport torch\nfrom transformers import BertTokenizer, BertForSequenceClassification\n\n# Load inference pipeline with optimizations\ninference = SOTAInference(\n    model_path=str(checkpoints_dir / 'best_model.pt'),\n    tokenizer_path=str(tokenizer_path),\n    preprocessor_path=str(preprocessor_pkl_path),\n    temperature=1.5,\n    thresholds=[0.4, 0.35, 0.3]  # Class-specific thresholds\n)\n\n# Make prediction\nresult = inference.predict(\n    \"Claim text here\",\n    return_probabilities=True,\n    use_temperature=True,\n    use_thresholds=True\n)\n\nprint(result['prediction'])  # SUPPORTS, REFUTES, or NOT ENOUGH INFO\nprint(result['confidence'])  # Confidence score\n",
+    "epochs": "All 6 epochs saved as checkpoints",
+    "best_practices": [
+      "Always use optimized thresholds for production",
+      "Apply temperature scaling for calibrated confidence",
+      "Use ensemble when available for critical decisions",
+      "Preprocess text identically to training"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": "SOTA_V3_Optimized",
+  "baseline_macro_f1": 0.6664,
+  "optimized_macro_f1": 0.8833868886087387,
+  "improvement_percent": 32.56105771439657,
+  "best_epoch": 3,
+  "accuracy": 0.884038403840384,
+  "macro_f1": 0.8833868886087387,
+  "weighted_f1": 0.8833868886087386,
+  "optimization_techniques": [
+    "Focal Loss (gamma=2.5)",
+    "Class-specific threshold tuning",
+    "Epoch ensemble (majority voting)",
+    "Temperature scaling (T=1.5)",
+    "Data augmentation (1.1x)",
+    "Inverse class weights",
+    "Mixed precision training"
+  ],
+  "per_class": {
+    "SUPPORTS": {
+      "precision": 0.8411521460145445,
+      "recall": 0.8849384938493849,
+      "f1": 0.8624899480956211
+    },
+    "REFUTES": {
+      "precision": 0.8892176199868508,
+      "recall": 0.8115811581158116,
+      "f1": 0.8486274509803922
+    },
+    "NEI": {
+      "precision": 0.9230546297638024,
+      "recall": 0.9555955595559555,
+      "f1": 0.9390432667502027
+    }
+  },
+  "thresholds_used": {
+    "SUPPORTS": 0.45,
+    "REFUTES": 0.3,
+    "NEI": 0.25
+  }
+}

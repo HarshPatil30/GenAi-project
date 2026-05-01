@@ -1,0 +1,41 @@
+{
+  "name": "SOTA Preprocessing Pipeline",
+  "version": "2.0-advanced",
+  "timestamp": "2026-04-08T12:50:39.862503",
+  "description": "Advanced preprocessing optimized for fact-checking with SOTA techniques",
+  "techniques_used": [
+    "Contraction expansion (45+ forms)",
+    "URL/Email tokenization",
+    "HTML/XML entity removal",
+    "Temporal marker preservation (YEAR)",
+    "Semantic number normalization",
+    "NLTK lemmatization",
+    "Special character cleaning",
+    "Whitespace normalization"
+  ],
+  "settings": {
+    "remove_stopwords": false,
+    "use_lemmatization": true,
+    "preserve_entities": true,
+    "advanced_normalization": true,
+    "normalize_numbers_advanced": true,
+    "preserve_temporal_markers": true
+  },
+  "benefits": [
+    "Better semantic understanding through lemmatization",
+    "Preserved negations for reasoning (not, don't, etc.)",
+    "Temporal reasoning support (YEAR markers)",
+    "Semantic number normalization (numbers \u2192 [NUM], years \u2192 [YEAR])",
+    "Consistent preprocessing for train/inference"
+  ],
+  "statistics": {
+    "total_samples": 145449,
+    "train_samples": 116359,
+    "val_samples": 29090,
+    "class_distribution": {
+      "SUPPORTS": 80035,
+      "NOT ENOUGH INFO": 35639,
+      "REFUTES": 29775
+    }
+  }
+}
